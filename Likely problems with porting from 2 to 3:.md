@@ -22,13 +22,13 @@ But python3porting also recommends that, if we have complex metaclass issues, to
 
 ## post-tests in FileIO
 ### weightsconverter tests
-Clearly, something's amiss, as the unit tests are not working for this.Running the tests in core/FileIO stuff, I'm getting lots of `expected bytes, bytearray or buffer compatible object`. This fails exactly at 
+Clearly, something's amiss, as the unit tests are not working for this. Running the tests in core/FileIO stuff, I'm getting a `TypeError: expected bytes, bytearray, or buffer compatible object` error that crashes the IO for the other tests at `self._setW()`. This expected type error fails exactly at 
 
 ```
 name = name.replace('\0', '')
 ```
 
-in weightsconverter code, but I'm not sure what that does yet. 
+in `test_weight_convert.py` code, but I'm not sure what that does yet. 
 
 ### shapefile tests
 in shapefile tests, we get lots of `TypeErrors` with 
