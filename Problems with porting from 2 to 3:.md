@@ -40,7 +40,7 @@ or
 ```
 'float' object cannot be interpreted as an integer
 ```
-Basically, this is happening because we get calls from StringIO that look like:
+Basically, this is happening because we get calls to StringIO that look like:
 
 ```
 dat = StringIO(b"\x01\x00\x00\x00\x00\x00\x00...")
