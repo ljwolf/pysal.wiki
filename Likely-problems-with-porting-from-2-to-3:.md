@@ -1,4 +1,5 @@
 # FileIO: Metaclass declarataion
+## pre-test research
 Recommendations from python3porting state that simply allowing `Metaclass = type` will work. I'll just copy the [core/FileIO](https://github.com/ljwolf/pysal/blob/94516d42e72c23af898b31254d817a7a5dd75861/pysal/core/FileIO.py)'s diff statement after automated 2to3 conversion:
 
 ```
@@ -17,7 +18,37 @@ Recommendations from python3porting state that simply allowing `Metaclass = type
 
 Line `54` was a recommendation from python3porting for interoperation between 2to3.
 
-But python3porting also recommends that, if we have complex metaclass issues, to try using [six](https://pypi.python.org/pypi/six). Going to start testing anyway, and then see if this can be done through six.  
+But python3porting also recommends that, if we have complex metaclass issues, to try using [six](https://pypi.python.org/pypi/six). Going to start testing anyway, and then see if this can be done through six. 
+
+## post-tests in FileIO
+### weightsconverter tests
+Clearly, something's amiss, as the unit tests are not working for this.Running the tests in core/FileIO stuff, I'm getting lots of `expected bytes, bytearray or buffer compatible object`. This fails exactly at 
+
+```
+name = name.replace('\0', '')
+```
+
+in weightsconverter code, but I'm not sure what that does yet. 
+
+### shapefile tests
+in shapefile tests, we get lots of `TypeErrors` with 
+
+```
+initial_value must be str or None, not bytes
+```
+or
+```
+'float' object cannot be interpreted as an integer
+```
+Basically, this is happening because we get calls from StringIO that look like:
+
+```
+dat = StringIO(b"\x01\x00\x00\x00\x00\x00\x00...")
+```
+which is simply a binary string. Looks like [StringIO changed its functionality here](https://docs.python.org/3.0/whatsnew/3.0.html#text-vs-data-instead-of-unicode-vs-8-bit), so it needs to be reimplemented, maybe like [this](https://stackoverflow.com/questions/11914472/stringio-in-python3)?
+
+### wkt tests
+the test_wkt.py works. 
 
 # Hash inheritance in cg:
 Running modules with `python2.7 -3` lets python report deprecation warnings on imports. So, I ran through the files using this and, when possible, edited deprecation calls that were not solved through using a linter. In `cg/shapes` this deprecation error was reported: 
