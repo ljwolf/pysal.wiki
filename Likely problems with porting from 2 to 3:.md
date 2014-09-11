@@ -36,3 +36,6 @@ This shouldn't be a problem for `__eq__` cause, even in the case of hash collisi
 # Imports
 
 Through doing this, I saw a few issues with circular or unnecessary imports. I don't think this will cause too much trouble, but there may be issues with collision between modules' `utils` functions and the ad hoc behavior of `from .pysal import <arg>`, as quite a few modules ended up importing functions from their `utils` file _and_ importing from the overall PySAL namespace, even though those were listed in the `utils`. This also might linkup with improvements that would make [pysalREST](https://github.com/pysal/pysalREST) easier.
+
+# 2to3 full file conversion
+For some reason, 2to3 converted a few files like `weights/_contW_binning` or `spreg/utils` wholesale, without saving a linebyline dif. Not sure what's up.
