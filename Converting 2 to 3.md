@@ -52,6 +52,3 @@ Currently, the `shapefile.py` issues are fixed in the working `2_3` branch. `PyD
 2. Dbf tools from `pySHP`: Starts on line 425 of their `shapefile.py` on [github](https://github.com/GeospatialPython/pyshp/blob/master/shapefile.py#L425), MIT license
 3. `dbf` : [PyPI](https://pypi.python.org/pypi/dbf/0.96.002), BSD license
 4. `pyDBF`: [PyPI](https://pypi.python.org/pypi/pyDBF/0.1), GNU GPL
-
-
-https://github.com/GeospatialPython/pyshp/blob/master/shapefile.py#L425
