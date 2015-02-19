@@ -6,7 +6,7 @@ If this is done, we can still focus on a 2.7+ codebase and use automated convers
 
 To get this "modernized" codebase, fork the project and make a `modernize` branch. This will be where the "modernized" Python code will go.
 
-`git branch modernize && git checkout modernize`
+`git checkout -b modernize`
 
 Then, use [python-modernize](https://github.com/mitsuhiko/python-modernize) to convert PySAL into something with consistent 2.7 idioms. This may break compatibility with Python 2.5 and below. Once you have `python-modernize`  installed and in your `$PATH`, use the command:
 
@@ -16,7 +16,7 @@ in the root of the git directory to convert all the code within the module to mo
 
 Then, make _another_ branch where the final valid Python 3 code will go. Call it `python3` or `2to3` or whatever you like. The important point is to avoid mixing the modernized 2.7 code with 3 code. 
 
-`git branch python3 && git checkout python3`
+`git checkout -b python3`
 
 Then, use the standard `2to3` Python module to convert the now-modernized PySAL base to Python 3 using the function call 
 
