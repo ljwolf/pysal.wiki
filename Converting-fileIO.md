@@ -2,7 +2,7 @@
 
 `arcgis_swm` similarly (*fixed 22 MAR 2015*)
 
-`csvWrapper` is broken. Something seems wrong with the `__getitem__` method. 
+`csvWrapper` is broken, but it could also be a bug in the test, not sure. It appears that the "next" method is not working for the table. 
 
 Rest are okay til `gwt.` it's getting exceptions in reading DBFs and having key errors in the neighborlists. (*fixed 22 MAR 2015*)
 
