@@ -1,6 +1,6 @@
-`pyDbfIO` passes. just need to sprinkle `encode` and `decode` around in the right places. (*fixed 22 MAR 2015)
+`pyDbfIO` passes. just need to sprinkle `encode` and `decode` around in the right places. (*fixed 22 MAR 2015*)
 
-`arcgis_swm` similarly (*fixed 22 MAR 2015)
+`arcgis_swm` similarly (*fixed 22 MAR 2015*)
 
 `csvWrapper` needed one, but then is also throwing an error with inheritance of `next` from `FileIO.FileIO.` Not sure what to do there yet. 
 
