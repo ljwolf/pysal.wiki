@@ -34,4 +34,4 @@ Most PySAL developers contribute code directly after using it to conduct new sci
 
 For instance, our regression and spatial dynamics models have no `predict` or `simulate` methods. Users have to manually produce the linear algebra necessary to construct simulations or predictions from the estimates we provide. Our map classifiers are very fast, and classify data efficiently. But, they do not have `update` methods, to redraw bins given new data, and also have no `find_bin` function, to enable new data to get classified according to the bins used. 
 
-Users *can* write these functions, but shouldn't have to.
+Users *can* write these functions, but shouldn't have to. If you're writing new classes, consider how users might want to use your class in a workflow, in addition to just estimating parameters. If you're using an old class and find yourself wanting something like this functionality, submit a PR!
