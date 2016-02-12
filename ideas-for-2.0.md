@@ -1,10 +1,10 @@
 # The Soft Dependency
 
-PySAL has always aimed at being very lightweight. To this end, we have attempted to avoid dependencies that are not pure python and that may be difficult for end-users to install, such as GDAL or Proj4. This is not because we do not support their use in general, but because the project, as a whole, has always aimed on having minimal mandatory dependncies outside of Numpy and Scipy. 
+PySAL has always aimed at being very lightweight. To this end, we have attempted to avoid dependencies that are not pure python and that may be difficult for end-users to install, such as GDAL or Proj4. This is not because we do not support their use in general, but because the project, as a whole, has always aimed on having minimal mandatory dependncies outside of `numpy` and `scipy`. 
 
 Going forward, we need to be able to extend the library to take advantage of new tools where available, but continue to keep core computational routines as light as possible. 
 
-To enable this, relying on the [optional dependency decorator](https://github.com/pysal/pysal/blob/master/pysal/spreg/optional_imports.ipynb) will allow us to extend PySAL's core functionality, while maintaining a fierce focus on a restricted subset of `numpy` & `scipy`-only dependent code. Thus, where possible, estimating code for statistical routines should only use numpy, and can optionally (and safely) be extended using optional imports and conditional imports. 
+To enable this, relying on the [optional dependency decorator](https://github.com/pysal/pysal/blob/master/pysal/spreg/optional_imports.ipynb) will allow us to extend PySAL's core functionality, while maintaining a fierce focus on a restricted subset of code that only depends on `numpy` & `scipy`. Thus, where possible, estimating code for statistical routines should only use those libraries, and can optionally (and safely) be extended using optional imports and conditional imports. 
 
 If it's not possible to provide the functionality without the dependency, then merging should recieve more scrutiny. 
 
